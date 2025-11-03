@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Кабинет натуралиста - Воронежский краеведческий музей</title>
+    <style>
+        /* МИНИМАЛИСТИЧНЫЕ СТИЛИ */
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Crimson+Text:ital@0;1&display=swap');
+        
+        body {
+            background: #f8f4e9;
+            font-family: 'Crimson Text', 'Times New Roman', serif;
+            color: #2c1810;
+            padding: 20px;
+            max-width: 800px;
+            margin: 0 auto;
+            line-height: 1.6;
+        }
+
+        .container {
+            background: white;
+            border: 2px solid #8b4513;
+            padding: 40px 30px;
+            margin: 20px 0;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            position: relative;
+        }
+
+        .header {
+            text-align: center;
+            border-bottom: 1px solid #8b4513;
+            padding-bottom: 20px;
+            margin-bottom: 30px;
+        }
+
+        h1 {
+            color: #5d4037;
+            font-family: 'Playfair Display', Georgia, serif;
+            font-size: 2.2em;
+            margin: 0 0 10px 0;
+        }
+
+        .subtitle {
+            color: #795548;
+            font-style: italic;
+            font-size: 1.1em;
+        }
+
+        .input-section {
+            text-align: center;
+            margin: 30px 0;
+        }
+
+        #codeInput, #userName {
+            padding: 12px 15px;
+            font-size: 16px;
+            border: 1px solid #8b4513;
+            margin: 8px;
+            width: 280px;
+            text-align: center;
+            font-family: 'Crimson Text', serif;
+            background: #fefefe;
+        }
+
+        button {
+            background: #8b4513;
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            font-size: 16px;
+            cursor: pointer;
+            font-family: 'Playfair Display', serif;
+            transition: all 0.3s ease;
+            margin: 5px;
+        }
+
+        button:hover {
+            background: #654321;
+            transform: translateY(-2px);
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .prize-section {
+            margin: 25px 0;
+            padding: 20px;
+            border: 1px solid #8b4513;
+            background: #fefaf3;
+        }
+
+        .prize-title {
+            color: #5d4037;
+            border-bottom: 1px solid #8b4513;
+            padding-bottom: 10px;
+            text-align: center;
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5em;
+            margin-bottom: 15px;
+        }
+
+        .download-btn {
+            display: inline-block;
+            background: #5d4037;
+            color: white;
+            padding: 10px 20px;
+            text-decoration: none;
+            margin: 8px;
+            transition: all 0.3s ease;
+            font-family: 'Crimson Text', serif;
+            font-size: 14px;
+            border: 1px solid #5d4037;
+        }
+
+        .download-btn:hover {
+            background: transparent;
+            color: #5d4037;
+        }
+
+        .gallery {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            justify-content: center;
+            margin: 20px 0;
+        }
+
+        .gallery-item {
+            border: 1px solid #8b4513;
+            padding: 10px;
+            background: white;
+            transition: transform 0.3s ease;
+            text-align: center;
+        }
+
+        .gallery-item:hover {
+            transform: scale(1.05);
+        }
+
+        .gallery-item img {
+            max-width: 180px;
+            height: auto;
+        }
+
+        .error {
+            color: #d32f2f;
+            font-weight: bold;
+            margin: 10px 0;
+            padding: 10px;
+            border: 1px solid #d32f2f;
+            background: rgba(211,47,47,0.05);
+        }
+
+        .success-message {
+            color: #2e7d32;
+            font-weight: bold;
+            margin: 10px 0;
+            padding: 10px;
+            border: 1px solid #2e7d32;
+            background: rgba(46,125,50,0.05);
+        }
+
+        .decoration {
+            text-align: center;
+            font-size: 24px;
+            margin: 15px 0;
+            color: #5d4037;
+        }
+
+        .hint {
+            font-size: 14px;
+            color: #795548;
+            font-style: italic;
+            margin: 8px 0;
+        }
+
+        .age-options {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin: 20px 0;
+        }
+
+        .age-btn {
+            background: #795548;
+            min-width: 120px;
+            font-size: 14px;
+        }
+
+        .story-content {
+            background: white;
+            padding: 20px;
+            margin: 15px 0;
+            border-left: 3px solid #8b4513;
+        }
+
+        .name-input-section {
+            margin: 15px 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Кабинет Натуралиста</h1>
+            <div class="subtitle">Воронежский областной краеведческий музей</div>
+            <div class="decoration">✦</div>
+        </div>
+
+        <!-- Форма ввода кода -->
+        <div id="loginForm">
+            <div class="input-section">
+                <p><strong>Сюда ступал лишь тот, кто прошёл тропою незнаемой.</strong></p>
+                <p>Введи кодовое слово, чтобы обрести знание:</p>
+                <input type="text" id="codeInput" placeholder="Введи заклинание..." />
+                <div class="hint">Подсказка: два слова, связанные с одной загадочной бабочкой</div>
+                <br>
+                <button onclick="checkCode()">Раскрыть тайны</button>
+                <div id="errorMsg" class="error hidden">
+                    Неверное слово! Проверь подсказки.<br>
+                    <small>Можно писать с Ё или Е, в любом регистре</small>
+                </div>
+            </div>
+        </div>
+
+        <!-- Ввод имени -->
+        <div id="nameInput" class="hidden">
+            <div class="input-section">
+                <h2 class="prize-title">Как тебя зовут?</h2>
+                <p>Введи своё имя для персонального диплома:</p>
+                <input type="text" id="userName" placeholder="Твоё имя" />
+                <br>
+                <button onclick="saveName()">Продолжить</button>
+            </div>
+        </div>
+
+        <!-- Выбор возрастной группы -->
+        <div id="ageSelection" class="hidden">
+            <div class="input-section">
+                <h2 class="prize-title">Сколько тебе лет?</h2>
+                <p>Выбери подходящую версию истории:</p>
+                <div class="age-options">
+                    <button class="age-btn" onclick="selectAge('child')">6-12 лет</button>
+                    <button class="age-btn" onclick="selectAge('teen')">12-15 лет</button>
+                    <button class="age-btn" onclick="selectAge('adult')">16+ лет</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Основное содержимое призов -->
+        <div id="secretContent" class="hidden">
+            <div class="decoration">🎉 Тайны раскрыты! 🎉</div>
+
+            <!-- Диплом -->
+            <div class="prize-section">
+                <h2 class="prize-title">Диплом Натуралиста-следопыта</h2>
+                <p style="text-align: center;">Персональный диплом для <strong id="displayName"></strong></p>
+                <div style="text-align: center;">
+                    <button onclick="generateDiploma()" class="download-btn">🎓 Создать диплом</button>
+                    <a id="diplomaDownload" class="download-btn hidden" download="Диплом_Натуралиста.html">📥 Скачать диплом</a>
+                </div>
+            </div>
+
+            <!-- Коллекция открыток -->
+            <div class="prize-section">
+                <h2 class="prize-title">Коллекция диковинок</h2>
+                <p style="text-align: center;">Рассмотри и сохрани эти редкие сокровища:</p>
+                
+                <div class="gallery">
+                    <div class="gallery-item">
+                        <img src="butterfly-collection.jpg" alt="Коллекция бабочек" />
+                        <br>
+                        <a href="butterfly-collection.jpg" class="download-btn" download="Коллекция_бабочек.jpg">📥 Скачать</a>
+                    </div>
+                    
+                    <div class="gallery-item">
+                        <img src="museum-artifact.jpg" alt="Музейный артефакт" />
+                        <br>
+                        <a href="museum-artifact.jpg" class="download-btn" download="Музейный_артефакт.jpg">📥 Скачать</a>
+                    </div>
+                    
+                    <div class="gallery-item">
+                        <img src="old-book.jpg" alt="Старинная книга" />
+                        <br>
+                        <a href="old-book.jpg" class="download-btn" download="Старинная_книга.jpg">📥 Скачать</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- История о бражнике -->
+            <div class="prize-section">
+                <h2 class="prize-title">Тайна бражника «Мёртвая голова»</h2>
+                
+                <!-- Детская версия -->
+                <div id="childStory" class="story-content hidden">
+                    <h3>Самая загадочная бабочка!</h3>
+                    <p>Привет! Ты любишь загадки? Познакомься с бабочкой, которая умеет пищать!</p>
+                    <p>Она большая, с рисунком черепа на спинке, но не страшная! Это её защита.</p>
+                    <p>А ещё она любит мёд и может залетать в ульи к пчёлам!</p>
+                    <div style="text-align: center; margin-top: 15px;">
+                        <a href="legend-children.pdf" class="download-btn">📖 Скачать историю</a>
+                    </div>
+                </div>
+
+                <!-- Подростковая версия -->
+                <div id="teenStory" class="story-content hidden">
+                    <h3>Загадочный бражник</h3>
+                    <p>Представь: летний вечер, в комнату влетает огромная бабочка с рисунком черепа и... пищит!</p>
+                    <p>Это бражник «Мёртвая голова» - единственная бабочка, которая умеет издавать звуки.</p>
+                    <p>Она питается мёдом и может проникать в ульи, не вызывая внимания пчёл.</p>
+                    <div style="text-align: center; margin-top: 15px;">
+                        <a href="legend-teen.pdf" class="download-btn">📖 Скачать историю</a>
+                    </div>
+                </div>
+
+                <!-- Взрослая версия -->
+                <div id="adultStory" class="story-content hidden">
+                    <h3>Между мифом и наукой</h3>
+                    <p>В XIX веке появление этой бабочки в доме считалось дурным предзнаменованием.</p>
+                    <p>Бражник «Мёртвая голова» (Acherontia atropos) - единственный представитель в России, способный издавать звук благодаря особому строению глотки.</p>
+                    <p>Её способность проникать в ульи объясняется выделением особых феромонов, маскирующих запах.</p>
+                    <div style="text-align: center; margin-top: 15px;">
+                        <a href="legend-adult.pdf" class="download-btn">📖 Скачать исследование</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="decoration">✦ Благодарим за участие! ✦</div>
+        </div>
+    </div>
+
+    <script>
+        let userName = '';
+        let userAgeGroup = '';
+
+        function checkCode() {
+            const input = document.getElementById('codeInput').value;
+            const correctCodes = [
+                'МЁРТВАЯ ГОЛОВА', 'МЕРТВАЯ ГОЛОВА', 'мёртвая голова', 
+                'мертвая голова', 'Мёртвая Голова', 'Мертвая Голова'
+            ];
+            
+            const normalizedInput = input
+                .replace(/\s+/g, ' ')
+                .trim()
+                .toUpperCase()
+                .replace(/Ё/g, 'Е');
+
+            const normalizedCorrectCodes = correctCodes.map(code => 
+                code.replace(/\s+/g, ' ').trim().toUpperCase().replace(/Ё/g, 'Е')
+            );
+
+            if (normalizedCorrectCodes.includes(normalizedInput)) {
+                document.getElementById('loginForm').classList.add('hidden');
+                document.getElementById('nameInput').classList.remove('hidden');
+                document.getElementById('errorMsg').classList.add('hidden');
+            } else {
+                document.getElementById('errorMsg').classList.remove('hidden');
+            }
+        }
+
+        function saveName() {
+            userName = document.getElementById('userName').value.trim();
+            if (userName) {
+                document.getElementById('nameInput').classList.add('hidden');
+                document.getElementById('ageSelection').classList.remove('hidden');
+            }
+        }
+
+        function selectAge(ageGroup) {
+            userAgeGroup = ageGroup;
+            document.getElementById('ageSelection').classList.add('hidden');
+            document.getElementById('secretContent').classList.remove('hidden');
+            document.getElementById('displayName').textContent = userName;
+            
+            // Показываем соответствующую историю
+            document.getElementById('childStory').classList.add('hidden');
+            document.getElementById('teenStory').classList.add('hidden');
+            document.getElementById('adultStory').classList.add('hidden');
+            
+            if (ageGroup === 'child') {
+                document.getElementById('childStory').classList.remove('hidden');
+            } else if (ageGroup === 'teen') {
+                document.getElementById('teenStory').classList.remove('hidden');
+            } else {
+                document.getElementById('adultStory').classList.remove('hidden');
+            }
+        }
+
+        function generateDiploma() {
+            const diplomaHTML = `
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Диплом Натуралиста</title>
+    <style>
+        body { 
+            font-family: 'Times New Roman', serif; 
+            background: #f8f4e9; 
+            padding: 40px; 
+            text-align: center;
+        }
+        .diploma { 
+            border: 3px double #8b4513; 
+            padding: 40px; 
+            background: white;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        h1 { color: #5d4037; font-size: 28px; margin-bottom: 30px; }
+        .name { font-size: 24px; font-weight: bold; margin: 20px 0; color: #2c1810; }
+        .text { font-size: 16px; line-height: 1.6; margin: 15px 0; }
+        .signature { margin-top: 40px; border-top: 1px solid #8b4513; padding-top: 10px; }
+    </style>
+</head>
+<body>
+    <div class="diploma">
+        <h1>ДИПЛОМ НАТУРАЛИСТА-СЛЕДОПЫТА</h1>
+        <div class="text">Настоящим удостоверяется, что</div>
+        <div class="name">${userName}</div>
+        <div class="text">успешно прошёл(ла) квест «Поди туда — не знаю куда»<br>
+        в Воронежском областном краеведческом музее,<br>
+        проявив смекалку и любознательность,<br>
+        и раскрыл(ла) тайну бабочки «Мёртвая голова».</div>
+        <div class="text">Присваивается звание<br><strong>Почётного Натуралиста</strong></div>
+        <div class="signature">
+            Воронежский краеведческий музей<br>
+            ${new Date().toLocaleDateString('ru-RU')}
+        </div>
+    </div>
+</body>
+</html>`;
+
+            const blob = new Blob([diplomaHTML], { type: 'text/html' });
+            const url = URL.createObjectURL(blob);
+            const downloadLink = document.getElementById('diplomaDownload');
+            downloadLink.href = url;
+            downloadLink.classList.remove('hidden');
+        }
+
+        // Обработка Enter в поле ввода
+        document.getElementById('codeInput').addEventListener('keypress', function(event) {
+            if (event.key === 'Enter') checkCode();
+        });
+        
+        document.getElementById('userName').addEventListener('keypress', function(event) {
+            if (event.key === 'Enter') saveName();
+        });
+    </script>
+</body>
+</html>
